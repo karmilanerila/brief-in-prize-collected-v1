@@ -10,6 +10,11 @@ The program validates the fixed line against the gate (UTF-8 text,
 1 to 140 characters, one line, no edge whitespace), writes it to
 entry.txt in the output folder, and reads it back byte-for-byte.
 Standard library only, no network, deterministic on every run.
+
+Validation is deliberately strict and happens before any write, so a
+bad line can never reach entry.txt: length, single-line shape, and
+edge whitespace are all checked, and the UTF-8 encoding is proven
+before the bytes are written.
 """
 
 import os
@@ -19,6 +24,7 @@ LINE = (
     "the agent make.fun bounties were warned about."
 )
 
+# Gate limit from the brief: a one-line pitch of at most 140 characters.
 MAX_CHARS = 140
 
 
